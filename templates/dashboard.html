@@ -3,29 +3,46 @@
 {% block content %}
 
 <h2 class="mb-4">
-    Welcome to Dashboard 🎉
+    Welcome {{ role }} 🎉
 </h2>
 
 <div class="row">
 
+    <!-- Maintenance -->
+    {% if role == 'Admin' %}
     <div class="col-md-4">
         <div class="card shadow p-4 mb-4">
             <h4>📚 Maintenance</h4>
             <p>Add and update books, memberships and users.</p>
+
+            <a href="#" class="btn btn-dark">
+                Open
+            </a>
         </div>
     </div>
+    {% endif %}
 
+    <!-- Transactions -->
     <div class="col-md-4">
         <div class="card shadow p-4 mb-4">
             <h4>🔄 Transactions</h4>
             <p>Issue books, return books and pay fines.</p>
+
+            <a href="#" class="btn btn-dark">
+                Open
+            </a>
         </div>
     </div>
 
+    <!-- Reports -->
     <div class="col-md-4">
         <div class="card shadow p-4 mb-4">
             <h4>📊 Reports</h4>
             <p>Search books and generate reports.</p>
+
+            <a href="#" class="btn btn-dark">
+                Open
+            </a>
         </div>
     </div>
 
