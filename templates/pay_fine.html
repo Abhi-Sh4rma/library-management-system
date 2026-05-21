@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">💰 Pay Fine</h2>
+
+{% if success %}
+<div class="alert alert-success">
+    {{ success }}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger">
+    {{ error }}
+</div>
+{% endif %}
+
+<div class="card shadow p-4">
+
+    <form method="POST">
+
+        <!-- Book -->
+        <div class="mb-3">
+            <label>Book Name</label>
+
+            <input
+                type="text"
+                class="form-control"
+                value="{{ title }}"
+                readonly>
+        </div>
+
+        <!-- Author -->
+        <div class="mb-3">
+            <label>Author</label>
+
+            <input
+                type="text"
+                class="form-control"
+                value="{{ author }}"
+                readonly>
+        </div>
+
+        <!-- Fine -->
+        <div class="mb-3">
+            <label>Calculated Fine</label>
+
+            <input
+                type="text"
+                class="form-control"
+                value="₹ {{ fine }}"
+                readonly>
+        </div>
+
+        <!-- Fine Paid -->
+        <div class="form-check mb-3">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                name="fine_paid"
+                id="fine_paid">
+
+            <label class="form-check-label">
+                Fine Paid
+            </label>
+
+        </div>
+
+        <!-- Remarks -->
+        <div class="mb-3">
+
+            <label>Remarks</label>
+
+            <textarea
+                name="remarks"
+                class="form-control"></textarea>
+
+        </div>
+
+        <button class="btn btn-dark">
+            Confirm Return
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

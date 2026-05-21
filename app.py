@@ -1,7 +1,16 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    session
+)
 import sqlite3
 from datetime import datetime, timedelta
+from datetime import datetime
 app = Flask(__name__)
+app.secret_key = 'library_secret_key'
 
 @app.route('/', methods=['GET', 'POST'])
 def login():
@@ -29,6 +38,10 @@ def login():
         conn.close()
 
         if user:
+
+            session['username'] = username
+            session['role'] = role
+
             return redirect(url_for('dashboard', role=role))
         else:
             error = "Invalid Credentials"
@@ -38,44 +51,20 @@ def login():
 
 @app.route('/dashboard/<role>')
 def dashboard(role):
-    return render_template('dashboard.html', role=role)
-@app.route('/add_book', methods=['GET', 'POST'])
-def add_book():
 
-    success = None
-    error = None
-
-    if request.method == 'POST':
-
-        book_type = request.form['type']
-        title = request.form['title']
-        author = request.form['author']
-        serial_no = request.form['serial_no']
-
-        # Validation
-        if not title or not author or not serial_no:
-            error = "All fields are mandatory!"
-
-        else:
-
-            conn = sqlite3.connect('database/library.db')
-            cursor = conn.cursor()
-
-            cursor.execute('''
-            INSERT INTO books (title, author, serial_no, type)
-            VALUES (?, ?, ?, ?)
-            ''', (title, author, serial_no, book_type))
-
-            conn.commit()
-            conn.close()
-
-            success = "Book added successfully ✅"
+    if 'username' not in session:
+        return redirect(url_for('login'))
 
     return render_template(
-        'add_book.html',
-        success=success,
-        error=error
+        'dashboard.html',
+        role=role
     )
+@app.route('/logout')
+def logout():
+
+    session.clear()
+
+    return redirect(url_for('login'))
 @app.route('/view_books')
 def view_books():
 
@@ -231,7 +220,12 @@ def return_book():
 
         transaction_id = request.form['transaction_id']
         serial_no = request.form['serial_no']
-        success = "Book return initiated successfully ✅"
+        return redirect(
+        url_for(
+            'pay_fine',
+            transaction_id=transaction_id
+        )
+    )
 
     conn.close()
 
@@ -239,6 +233,61 @@ def return_book():
         'return_book.html',
         transactions=transactions,
         success=success
+    )
+@app.route('/pay_fine/<int:transaction_id>', methods=['GET', 'POST'])
+def pay_fine(transaction_id):
+
+    success = None
+    error = None
+
+    conn = sqlite3.connect('database/library.db')
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM transactions WHERE id=?",
+        (transaction_id,)
+    )
+
+    transaction = cursor.fetchone()
+
+    title = transaction[2]
+    author = transaction[3]
+
+    return_date = datetime.strptime(
+        transaction[5],
+        '%Y-%m-%d'
+    )
+
+    today = datetime.today()
+
+    late_days = (today - return_date).days
+
+    fine = 0
+
+    if late_days > 0:
+        fine = late_days * 10
+
+    if request.method == 'POST':
+
+        fine_paid =request.form.get('fine_paid')
+
+        if fine > 0 and not fine_paid:
+
+            error ="Please pay fine before confirming!"
+
+        else:
+
+            success ="Book returned successfully ✅"
+
+    conn.close()
+
+    return render_template(
+        'pay_fine.html',
+        title=title,
+        author=author,
+        fine=fine,
+        success=success,
+        error=error
     )
 if __name__ == '__main__':
     app.run(debug=True)
