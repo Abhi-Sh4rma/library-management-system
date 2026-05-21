@@ -369,4 +369,4 @@ def reports():
         total_transactions=total_transactions
     )
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
