@@ -92,5 +92,50 @@ def view_books():
         'view_books.html',
         books=books
     )
+@app.route('/update_book', methods=['GET', 'POST'])
+def update_book():
+
+    success = None
+    error = None
+
+    conn = sqlite3.connect('database/library.db')
+    cursor = conn.cursor()
+
+    # Fetch books
+    cursor.execute("SELECT * FROM books")
+    books = cursor.fetchall()
+
+    if request.method == 'POST':
+
+        book_id = request.form['book_id']
+        book_type = request.form['type']
+        title = request.form['title']
+        author = request.form['author']
+        serial_no = request.form['serial_no']
+
+        # Validation
+        if not title or not author or not serial_no:
+            error = "All fields are mandatory!"
+
+        else:
+
+            cursor.execute('''
+            UPDATE books
+            SET title=?, author=?, serial_no=?, type=?
+            WHERE id=?
+            ''', (title, author, serial_no, book_type, book_id))
+
+            conn.commit()
+
+            success = "Book updated successfully ✅"
+
+    conn.close()
+
+    return render_template(
+        'update_book.html',
+        books=books,
+        success=success,
+        error=error
+    )
 if __name__ == '__main__':
     app.run(debug=True)
