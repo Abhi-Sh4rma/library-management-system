@@ -8,7 +8,6 @@ from flask import (
 )
 import sqlite3
 from datetime import datetime, timedelta
-from datetime import datetime
 app = Flask(__name__)
 app.secret_key = 'library_secret_key'
 
@@ -48,7 +47,59 @@ def login():
 
     return render_template('login.html', error=error)
 
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
 
+    success = None
+    error = None
+
+    if request.method == 'POST':
+
+        username = request.form['username']
+        password = request.form['password']
+        role = request.form['role']
+
+        conn = sqlite3.connect('database/library.db')
+        cursor = conn.cursor()
+
+        # Check existing user
+        cursor.execute(
+            "SELECT * FROM users WHERE username=?",
+            (username,)
+        )
+
+        existing_user = cursor.fetchone()
+
+        if existing_user:
+
+            error = "Username already exists!"
+
+        else:
+
+            cursor.execute('''
+            INSERT INTO users
+            (username, password, role)
+
+            VALUES (?, ?, ?)
+            ''',
+
+            (
+                username,
+                password,
+                role
+            ))
+
+            conn.commit()
+
+            success = "Account created successfully ✅"
+
+        conn.close()
+
+    return render_template(
+        'signup.html',
+        success=success,
+        error=error
+    )
 @app.route('/dashboard/<role>')
 def dashboard(role):
 
@@ -65,6 +116,59 @@ def logout():
     session.clear()
 
     return redirect(url_for('login'))
+
+@app.route('/add_book', methods=['GET', 'POST'])
+def add_book():
+
+    success = None
+    error = None
+
+    if request.method == 'POST':
+
+        book_type = request.form['type']
+        title = request.form['title']
+        author = request.form['author']
+        serial_no = request.form['serial_no']
+
+        # Validation
+        if not title or not author or not serial_no:
+
+            error = "All fields are mandatory!"
+
+        else:
+
+            conn = sqlite3.connect('database/library.db')
+            cursor = conn.cursor()
+
+            cursor.execute('''
+            INSERT INTO books
+            (
+                title,
+                author,
+                serial_no,
+                type
+            )
+
+            VALUES (?, ?, ?, ?)
+            ''',
+
+            (
+                title,
+                author,
+                serial_no,
+                book_type
+            ))
+
+            conn.commit()
+            conn.close()
+
+            success = "Book added successfully ✅"
+
+    return render_template(
+        'add_book.html',
+        success=success,
+        error=error
+    )
 @app.route('/view_books')
 def view_books():
 

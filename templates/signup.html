@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center"
+     style="min-height: 85vh;">
+
+    <div class="col-md-5">
+
+        <div class="card shadow-lg p-5">
+
+            <h1 class="text-center glow mb-4">
+                🚀 Signup
+            </h1>
+
+            {% if success %}
+            <div class="alert alert-success">
+                {{ success }}
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <!-- Username -->
+                <div class="mb-4">
+
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        placeholder="Create username"
+                        required>
+
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Create password"
+                        required>
+
+                </div>
+
+                <!-- Role -->
+                <div class="mb-4">
+
+                    <label>Role</label>
+
+                    <select
+                        name="role"
+                        class="form-select">
+
+                        <option>User</option>
+                        <option>Admin</option>
+
+                    </select>
+
+                </div>
+
+                <button class="btn btn-success w-100">
+                    Create Account
+                </button>
+
+            </form>
+
+            <hr class="my-4 text-light">
+
+            <p class="text-center">
+
+                Already have account?
+
+                <a href="/"
+                   class="text-info text-decoration-none">
+
+                    Login
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
