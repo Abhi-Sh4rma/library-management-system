@@ -25,6 +25,19 @@ CREATE TABLE IF NOT EXISTS books (
     type TEXT NOT NULL
 )
 ''')
+
+# Create transactions table
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS transactions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    book_id INTEGER,
+    title TEXT,
+    author TEXT,
+    issue_date TEXT,
+    return_date TEXT,
+    remarks TEXT
+)
+''')
 # Check admin exists
 cursor.execute("SELECT * FROM users WHERE username='admin'")
 admin_exists = cursor.fetchone()

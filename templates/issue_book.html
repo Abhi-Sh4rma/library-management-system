@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📖 Issue Book</h2>
+
+{% if success %}
+<div class="alert alert-success">
+    {{ success }}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger">
+    {{ error }}
+</div>
+{% endif %}
+
+<div class="card shadow p-4">
+
+    <form method="POST">
+
+        <!-- Book Selection -->
+        <div class="mb-3">
+            <label>Select Book</label>
+
+            <select name="book_id" class="form-select" required>
+
+                {% for book in books %}
+
+                <option
+                    value="{{ book[0] }}"
+                    data-title="{{ book[1] }}"
+                    data-author="{{ book[2] }}"
+                >
+                    {{ book[1] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <!-- Author -->
+        <div class="mb-3">
+            <label>Author</label>
+            <input type="text"
+                   name="author"
+                   id="author"
+                   class="form-control"
+                   readonly>
+        </div>
+
+        <!-- Issue Date -->
+        <div class="mb-3">
+            <label>Issue Date</label>
+
+            <input type="date"
+                   name="issue_date"
+                   class="form-control"
+                   min="{{ today }}"
+                   required>
+        </div>
+
+        <!-- Return Date -->
+        <div class="mb-3">
+            <label>Return Date</label>
+
+            <input type="date"
+                   name="return_date"
+                   value="{{ max_return_date }}"
+                   max="{{ max_return_date }}"
+                   class="form-control"
+                   required>
+        </div>
+
+        <!-- Remarks -->
+        <div class="mb-3">
+            <label>Remarks</label>
+
+            <textarea
+                name="remarks"
+                class="form-control">
+            </textarea>
+        </div>
+
+        <button class="btn btn-dark">
+            Issue Book
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+const bookSelect = document.querySelector('select[name="book_id"]');
+const authorField = document.getElementById('author');
+
+function updateAuthor() {
+
+    const selected =
+        bookSelect.options[bookSelect.selectedIndex];
+
+    authorField.value =
+        selected.getAttribute('data-author');
+}
+
+updateAuthor();
+
+bookSelect.addEventListener(
+    'change',
+    updateAuthor
+);
+
+</script>
+
+{% endblock %}
