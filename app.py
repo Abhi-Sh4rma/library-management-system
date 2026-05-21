@@ -214,5 +214,31 @@ def issue_book():
         today=today,
         max_return_date=max_return_date
     )
+
+@app.route('/return_book', methods=['GET', 'POST'])
+def return_book():
+
+    success = None
+
+    conn = sqlite3.connect('database/library.db')
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM transactions")
+
+    transactions = cursor.fetchall()
+
+    if request.method == 'POST':
+
+        transaction_id = request.form['transaction_id']
+        serial_no = request.form['serial_no']
+        success = "Book return initiated successfully ✅"
+
+    conn.close()
+
+    return render_template(
+        'return_book.html',
+        transactions=transactions,
+        success=success
+    )
 if __name__ == '__main__':
     app.run(debug=True)

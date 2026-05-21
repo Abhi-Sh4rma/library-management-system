@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📚 Return Book</h2>
+
+{% if success %}
+<div class="alert alert-success">
+    {{ success }}
+</div>
+{% endif %}
+
+<div class="card shadow p-4">
+
+    <form method="POST">
+
+        <!-- Transaction Selection -->
+        <div class="mb-3">
+
+            <label>Select Issued Book</label>
+
+            <select
+                name="transaction_id"
+                class="form-select"
+                required>
+
+                {% for transaction in transactions %}
+
+                <option value="{{ transaction[0] }}">
+
+                    {{ transaction[2] }}
+                    -
+                    {{ transaction[3] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Serial Number -->
+        <div class="mb-3">
+
+            <label>Serial Number</label>
+
+            <input
+                type="text"
+                name="serial_no"
+                class="form-control"
+                required>
+
+        </div>
+
+        <button class="btn btn-dark">
+            Return Book
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

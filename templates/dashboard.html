@@ -12,12 +12,22 @@
     {% if role == 'Admin' %}
     <div class="col-md-4">
         <div class="card shadow p-4 mb-4">
+
             <h4>📚 Maintenance</h4>
             <p>Add and update books, memberships and users.</p>
 
-            <a href="#" class="btn btn-dark">
-                Open
+            <a href="/add_book" class="btn btn-dark w-100">
+                Add Book
             </a>
+
+            <a href="/view_books" class="btn btn-secondary w-100 mt-2">
+                View Books
+            </a>
+
+            <a href="/update_book" class="btn btn-warning w-100 mt-2">
+                Update Book
+            </a>
+
         </div>
     </div>
     {% endif %}
@@ -25,33 +35,32 @@
     <!-- Transactions -->
     <div class="col-md-4">
         <div class="card shadow p-4 mb-4">
+
             <h4>🔄 Transactions</h4>
             <p>Issue books, return books and pay fines.</p>
 
-            <a href="#" class="btn btn-dark">
-                Open
+            <a href="/issue_book" class="btn btn-dark w-100">
+                Issue Book
             </a>
+
+            <a href="/return_book" class="btn btn-secondary w-100 mt-2">
+                Return Book
+            </a>
+
         </div>
     </div>
 
     <!-- Reports -->
     <div class="col-md-4">
         <div class="card shadow p-4 mb-4">
+
             <h4>📊 Reports</h4>
             <p>Search books and generate reports.</p>
 
-            <a href="/add_book" class="btn btn-dark">
-                Add Book
+            <a href="/view_books" class="btn btn-dark w-100">
+                View Reports
             </a>
-            <a href="/view_books" class="btn btn-secondary mt-2">
-                View Books
-            </a>
-            <a href="/update_book" class="btn btn-info mt-2">
-                Update Book
-            </a>
-            <a href="/issue_book" class="btn btn-info mt-2">
-                Issue Book
-            </a>
+
         </div>
     </div>
 
