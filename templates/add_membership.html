@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">👤 Add Membership</h2>
+
+{% if success %}
+<div class="alert alert-success">
+    {{ success }}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger">
+    {{ error }}
+</div>
+{% endif %}
+
+<div class="card shadow p-4">
+
+    <form method="POST">
+
+        <!-- Name -->
+        <div class="mb-3">
+            <label>Name</label>
+
+            <input
+                type="text"
+                name="member_name"
+                class="form-control">
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label>Email</label>
+
+            <input
+                type="email"
+                name="email"
+                class="form-control">
+        </div>
+
+        <!-- Phone -->
+        <div class="mb-3">
+            <label>Phone</label>
+
+            <input
+                type="text"
+                name="phone"
+                class="form-control">
+        </div>
+
+        <!-- Membership -->
+        <div class="mb-3">
+
+            <label>Membership Duration</label><br>
+
+            <input
+                type="radio"
+                name="membership_type"
+                value="6 Months"
+                checked>
+
+            6 Months
+
+            <input
+                type="radio"
+                name="membership_type"
+                value="1 Year"
+                class="ms-3">
+
+            1 Year
+
+            <input
+                type="radio"
+                name="membership_type"
+                value="2 Years"
+                class="ms-3">
+
+            2 Years
+
+        </div>
+
+        <button class="btn btn-dark">
+            Add Membership
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

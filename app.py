@@ -289,5 +289,59 @@ def pay_fine(transaction_id):
         success=success,
         error=error
     )
+
+@app.route('/add_membership', methods=['GET', 'POST'])
+def add_membership():
+
+    success = None
+    error = None
+
+    if request.method == 'POST':
+
+        member_name = request.form['member_name']
+        email = request.form['email']
+        phone = request.form['phone']
+        membership_type = request.form['membership_type']
+
+        # Validation
+        if not member_name or not email or not phone:
+
+            error = "All fields are mandatory!"
+
+        else:
+
+            conn = sqlite3.connect('database/library.db')
+            cursor = conn.cursor()
+
+            cursor.execute('''
+            INSERT INTO memberships
+            (
+                member_name,
+                email,
+                phone,
+                membership_type
+            )
+
+            VALUES (?, ?, ?, ?)
+            ''',
+
+            (
+                member_name,
+                email,
+                phone,
+                membership_type
+            ))
+
+            conn.commit()
+            conn.close()
+
+            success = "Membership added successfully ✅"
+
+    return render_template(
+        'add_membership.html',
+        success=success,
+        error=error
+    )
+
 if __name__ == '__main__':
     app.run(debug=True)

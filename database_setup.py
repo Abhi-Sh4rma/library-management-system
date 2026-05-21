@@ -38,6 +38,16 @@ CREATE TABLE IF NOT EXISTS transactions (
     remarks TEXT
 )
 ''')
+# Create membership table
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS memberships (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    member_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    membership_type TEXT NOT NULL
+)
+''')
 # Check admin exists
 cursor.execute("SELECT * FROM users WHERE username='admin'")
 admin_exists = cursor.fetchone()
