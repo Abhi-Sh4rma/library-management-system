@@ -39,7 +39,58 @@ def login():
 @app.route('/dashboard/<role>')
 def dashboard(role):
     return render_template('dashboard.html', role=role)
+@app.route('/add_book', methods=['GET', 'POST'])
+def add_book():
 
+    success = None
+    error = None
 
+    if request.method == 'POST':
+
+        book_type = request.form['type']
+        title = request.form['title']
+        author = request.form['author']
+        serial_no = request.form['serial_no']
+
+        # Validation
+        if not title or not author or not serial_no:
+            error = "All fields are mandatory!"
+
+        else:
+
+            conn = sqlite3.connect('database/library.db')
+            cursor = conn.cursor()
+
+            cursor.execute('''
+            INSERT INTO books (title, author, serial_no, type)
+            VALUES (?, ?, ?, ?)
+            ''', (title, author, serial_no, book_type))
+
+            conn.commit()
+            conn.close()
+
+            success = "Book added successfully ✅"
+
+    return render_template(
+        'add_book.html',
+        success=success,
+        error=error
+    )
+@app.route('/view_books')
+def view_books():
+
+    conn = sqlite3.connect('database/library.db')
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM books")
+
+    books = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        'view_books.html',
+        books=books
+    )
 if __name__ == '__main__':
     app.run(debug=True)

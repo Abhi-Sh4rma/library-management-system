@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">➕ Add Book</h2>
+
+{% if success %}
+<div class="alert alert-success">
+    {{ success }}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger">
+    {{ error }}
+</div>
+{% endif %}
+
+<div class="card shadow p-4">
+
+    <form method="POST">
+
+        <!-- Book or Movie -->
+        <div class="mb-3">
+            <label class="form-label">Type</label><br>
+
+            <input type="radio" name="type" value="Book" checked>
+            Book
+
+            <input type="radio" name="type" value="Movie" class="ms-3">
+            Movie
+        </div>
+
+        <!-- Title -->
+        <div class="mb-3">
+            <label>Title</label>
+            <input type="text" name="title" class="form-control">
+        </div>
+
+        <!-- Author -->
+        <div class="mb-3">
+            <label>Author</label>
+            <input type="text" name="author" class="form-control">
+        </div>
+
+        <!-- Serial Number -->
+        <div class="mb-3">
+            <label>Serial Number</label>
+            <input type="text" name="serial_no" class="form-control">
+        </div>
+
+        <button class="btn btn-dark">
+            Add Book
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

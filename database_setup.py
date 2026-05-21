@@ -15,18 +15,35 @@ CREATE TABLE IF NOT EXISTS users (
     role TEXT NOT NULL
 )
 ''')
-
-# Insert default admin
+# Create books table
 cursor.execute('''
-INSERT INTO users (username, password, role)
-VALUES (?, ?, ?)
-''', ('admin', 'admin123', 'Admin'))
+CREATE TABLE IF NOT EXISTS books (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    serial_no TEXT NOT NULL,
+    type TEXT NOT NULL
+)
+''')
+# Check admin exists
+cursor.execute("SELECT * FROM users WHERE username='admin'")
+admin_exists = cursor.fetchone()
 
-# Insert default user
-cursor.execute('''
-INSERT INTO users (username, password, role)
-VALUES (?, ?, ?)
-''', ('user', 'user123', 'User'))
+if not admin_exists:
+    cursor.execute('''
+    INSERT INTO users (username, password, role)
+    VALUES (?, ?, ?)
+    ''', ('admin', 'admin123', 'Admin'))
+
+# Check user exists
+cursor.execute("SELECT * FROM users WHERE username='user'")
+user_exists = cursor.fetchone()
+
+if not user_exists:
+    cursor.execute('''
+    INSERT INTO users (username, password, role)
+    VALUES (?, ?, ?)
+    ''', ('user', 'user123', 'User'))
 
 # Save changes
 conn.commit()
