@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📊 Reports Dashboard</h2>
+
+<div class="row">
+
+    <!-- Total Books -->
+    <div class="col-md-4">
+        <div class="card shadow p-4 text-center">
+
+            <h3>{{ total_books }}</h3>
+
+            <p>Total Books</p>
+
+        </div>
+    </div>
+
+    <!-- Memberships -->
+    <div class="col-md-4">
+        <div class="card shadow p-4 text-center">
+
+            <h3>{{ total_memberships }}</h3>
+
+            <p>Total Memberships</p>
+
+        </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="col-md-4">
+        <div class="card shadow p-4 text-center">
+
+            <h3>{{ total_transactions }}</h3>
+
+            <p>Total Transactions</p>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

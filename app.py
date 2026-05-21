@@ -342,6 +342,31 @@ def add_membership():
         success=success,
         error=error
     )
+@app.route('/reports')
+def reports():
 
+    conn = sqlite3.connect('database/library.db')
+    cursor = conn.cursor()
+
+    # Total books
+    cursor.execute("SELECT COUNT(*) FROM books")
+    total_books = cursor.fetchone()[0]
+
+    # Total memberships
+    cursor.execute("SELECT COUNT(*) FROM memberships")
+    total_memberships = cursor.fetchone()[0]
+
+    # Total transactions
+    cursor.execute("SELECT COUNT(*) FROM transactions")
+    total_transactions = cursor.fetchone()[0]
+
+    conn.close()
+
+    return render_template(
+        'reports.html',
+        total_books=total_books,
+        total_memberships=total_memberships,
+        total_transactions=total_transactions
+    )
 if __name__ == '__main__':
     app.run(debug=True)
