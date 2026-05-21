@@ -1,3 +1,193 @@
-body {
-    font-family: Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e293b
+    );
+
+    min-height:100vh;
+    color:white;
+}
+
+/* Navbar */
+
+.navbar{
+    background: rgba(15,23,42,0.8) !important;
+
+    backdrop-filter: blur(10px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    padding:15px 20px;
+}
+
+.navbar-brand{
+    font-size:28px;
+    font-weight:600;
+}
+
+/* Cards */
+
+.card{
+    background: rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(15px);
+
+    border-radius:20px;
+
+    transition:0.4s ease;
+
+    color:white;
+
+    overflow:hidden;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Headings */
+
+h2,h3,h4,h5{
+    font-weight:600;
+}
+
+/* Buttons */
+
+.btn{
+    border:none !important;
+
+    border-radius:12px;
+
+    padding:12px;
+
+    font-weight:500;
+
+    transition:0.3s ease;
+}
+
+.btn-dark{
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    ) !important;
+}
+
+.btn-dark:hover{
+    transform:scale(1.03);
+
+    box-shadow:
+    0 5px 20px rgba(99,102,241,0.5);
+}
+
+.btn-secondary{
+    background: linear-gradient(
+        135deg,
+        #06b6d4,
+        #3b82f6
+    ) !important;
+}
+
+.btn-warning{
+    background: linear-gradient(
+        135deg,
+        #f59e0b,
+        #f97316
+    ) !important;
+
+    color:white !important;
+}
+
+.btn-success{
+    background: linear-gradient(
+        135deg,
+        #10b981,
+        #22c55e
+    ) !important;
+}
+
+/* Forms */
+
+.form-control,
+.form-select{
+    background: rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    color:white;
+
+    border-radius:12px;
+
+    padding:12px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background: rgba(255,255,255,0.1);
+
+    color:white;
+
+    border-color:#6366f1;
+
+    box-shadow:none;
+}
+
+.form-control::placeholder{
+    color:#cbd5e1;
+}
+
+/* Labels */
+
+label{
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+/* Tables */
+
+.table{
+    color:white;
+}
+
+.table-dark{
+    background:#111827 !important;
+}
+
+/* Alerts */
+
+.alert{
+    border:none;
+    border-radius:15px;
+}
+
+/* Dashboard spacing */
+
+.container{
+    margin-top:40px;
+}
+
+/* Cool glow effect */
+
+.glow{
+    color:white;
+
+    text-shadow:
+    0 0 10px rgba(99,102,241,0.8),
+    0 0 20px rgba(99,102,241,0.6);
 }
