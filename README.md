@@ -163,22 +163,6 @@ python app.py
 
 ---
 
-# 📸 Screenshots
-
-## 🔐 Login Page
-Modern glassmorphism authentication UI.
-
-## 📊 Dashboard
-Professional admin dashboard with analytics.
-
-## 📚 Book Management
-Add, update, and manage books.
-
-## 🔄 Transactions
-Issue and return books with fine calculation.
-
----
-
 # 🌟 Key Highlights
 
 - Full-stack web application
